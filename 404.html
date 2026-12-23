@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smouce · Suivez votre commande</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Maintenance and order tracking page for a beauty shop. A customer enters an order number and email to see the parcel status, a progress bar and the tracking number. Dark rose gradient banner, white cards, French and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--muted:#6b6b6b;--rose:#a65a6c;--pink:#df8096;--blush:#f9eef1;--bg:#faf7f6;--line:#ece4e6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:linear-gradient(90deg,#080808,#a65a6c);color:#fff;text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;padding:9px 12px;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:20px 20px 4px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.14em;color:#111;text-decoration:none}
+.lang{display:flex;gap:6px}
+.lang button{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang button.on{background:#111;color:#fff;border-color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 20px 60px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 30px 28px;color:#fff;background:linear-gradient(135deg,#0b0b0b 0%,#4a2a33 55%,#a65a6c 100%);box-shadow:0 14px 40px rgba(110,50,65,.22);display:flex;gap:18px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(223,128,150,.35),transparent 70%)}
+.star{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.hero h1{margin:0 0 8px;font-size:21px;font-weight:700}
+.hero p{margin:0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9)}
+.hero hr{border:0;border-top:1px solid rgba(255,255,255,.22);margin:14px 0}
+.hero strong{font-weight:600;color:#fff}
+h2{text-align:center;font-size:30px;font-weight:800;margin:44px 0 8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 26px;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 200px;font:15px Poppins,sans-serif;padding:14px 16px;border:1px solid #ddd3d6;border-radius:12px;outline:none;min-width:0}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(166,90,108,.12)}
+.btn{font:600 15px Poppins,sans-serif;background:#111;color:#fff;border:0;border-radius:12px;padding:14px 26px;cursor:pointer}
+.btn:hover{background:var(--rose)}
+.hint{font-size:12.5px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
+#res{margin-top:18px}
+.err{background:#fff5f5;border:1px solid #f3d3d3;color:#8a2f2f;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}
+.ok h3{margin:0 0 4px;font-size:19px}
+.badge{display:inline-block;background:var(--blush);color:var(--rose);font-weight:600;font-size:13px;border-radius:999px;padding:6px 12px;margin:6px 0 14px}
+.steps{display:flex;justify-content:space-between;position:relative;margin:18px 4px 8px}
+.steps:before{content:"";position:absolute;left:14px;right:14px;top:13px;height:3px;background:#eee}
+.steps .bar{position:absolute;left:14px;top:13px;height:3px;background:linear-gradient(90deg,#111,var(--rose));transition:width .5s}
+.st{position:relative;z-index:1;text-align:center;flex:1;font-size:11.5px;color:#999}
+.st i{display:block;width:29px;height:29px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid #e6e6e6}
+.st.on{color:var(--ink);font-weight:600}.st.on i{border-color:var(--rose);background:var(--rose)}
+.info{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.7}
+.info b{font-weight:600}
+.note{margin-top:14px;background:var(--blush);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6}
+.multi{margin-top:12px}
+.help{margin-top:22px;text-align:center}
+.help h3{font-size:20px;margin:0 0 8px}
+.help p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 16px}
+.help a.btn{display:inline-block;text-decoration:none}
+.faq{margin-top:22px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 2px}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:var(--rose);font-weight:700}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);font-size:14px;line-height:1.6;margin:10px 0 0}
+footer{text-align:center;color:#9a9a9a;font-size:12.5px;padding:10px 20px 40px}
+@media(max-width:560px){.hero{padding:22px 20px;flex-direction:column;gap:12px}h2{font-size:24px;margin-top:34px}.btn{width:100%}.st{font-size:10.5px}}
+</style>
+</head>
+<body>
+<div class="top" data-t="top">Livraison offerte · Satisfaite ou remboursée 30 jours</div>
+<header>
+  <a class="logo" href="/">SMOUCE</a>
+  <div class="lang"><button data-l="fr" class="on">FR</button><button data-l="es">ES</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="star"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e7b9c4" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg></div>
+    <div>
+      <h1 data-t="h1">Un nouveau chapitre arrive</h1>
+      <p data-t="p1">Nous préparons l'arrivée de notre nouvelle collection. Notre boutique est temporairement en maintenance.</p>
+      <hr>
+      <p><strong data-t="p2">Votre commande en cours est bien prise en charge et expédiée normalement. Suivez-la ci-dessous.</strong></p>
+    </div>
+  </section>
+
+  <h2 data-t="h2">Suivez votre commande</h2>
+  <p class="sub" data-t="sub">Entrez votre numéro de commande pour voir où en est votre colis.</p>
+
+  <div class="card">
+    <form id="f" autocomplete="on">
+      <input id="o" name="order" inputmode="numeric" data-ph="ph1" placeholder="Numéro de commande (ex : #2984)" required>
+      <input id="e" name="email" type="email" data-ph="ph2" placeholder="Email de la commande" required>
+      <button class="btn" type="submit" data-t="btn">Suivre</button>
+    </form>
+    <p class="hint" data-t="hint">Vous trouverez votre numéro de commande dans l'e-mail de confirmation (préfixé par #). L'email doit être celui utilisé lors de l'achat.</p>
+    <div id="res"></div>
+  </div>
+
+  <div class="card help">
+    <h3 data-t="hh">Un souci avec votre commande ?</h3>
+    <p data-t="hp">Notre équipe vous répond personnellement, 7 jours sur 7. Écrivez-nous en indiquant votre numéro de commande : nous revenons vers vous sous 24 h.</p>
+    <a class="btn" href="mailto:help@smouce-fr.com?subject=Ma%20commande" data-t="hb">Écrire à help@smouce-fr.com</a>
+  </div>
+
+  <div class="faq">
+    <details><summary data-t="q1">Ma commande est-elle bien prise en compte ?</summary><p data-t="a1">Oui. Toutes les commandes passées sont enregistrées, préparées et expédiées normalement, avec un numéro de suivi. La maintenance du site ne change rien à votre livraison.</p></details>
+    <details><summary data-t="q2">Combien de temps prend la livraison ?</summary><p data-t="a2">Comptez en général 7 à 14 jours ouvrés après l'expédition selon votre pays. Le suivi se met à jour à chaque étape de l'acheminement.</p></details>
+    <details><summary data-t="q3">Mon colis est en point relais, que faire ?</summary><p data-t="a3">Le colis est gardé quelques jours seulement. Rendez-vous au point de retrait indiqué par le transporteur avec une pièce d'identité. Si vous n'avez pas reçu l'avis, écrivez-nous : nous vous envoyons l'adresse.</p></details>
+  </div>
+</main>
+<footer>© 2026 Smouce · help@smouce-fr.com</footer>
+
+<script>
+const T={fr:{},es:{
+top:"Envío GRATIS · Satisfecha o reembolsada 30 días",
+h1:"Llega un nuevo capítulo",
+p1:"Estamos preparando la llegada de nuestra nueva colección. Nuestra tienda está temporalmente en mantenimiento.",
+p2:"Tu pedido en curso está en buenas manos y se envía con normalidad. Síguelo aquí abajo.",
+h2:"Sigue tu pedido",
+sub:"Introduce tu número de pedido para ver dónde está tu paquete.",
+ph1:"Número de pedido (ej.: #2984)",ph2:"Email del pedido",btn:"Seguir",
+hint:"Encontrarás tu número de pedido en el e-mail de confirmación (empieza por #). El email debe ser el que usaste al comprar.",
+hh:"¿Algún problema con tu pedido?",
+hp:"Nuestro equipo te responde personalmente, 7 días a la semana. Escríbenos con tu número de pedido y te contestamos en menos de 24 h.",
+hb:"Escribir a help@smouce-fr.com",
+q1:"¿Mi pedido está bien registrado?",a1:"Sí. Todos los pedidos realizados están registrados, se preparan y se envían con normalidad, con número de seguimiento. El mantenimiento de la web no cambia nada en tu entrega.",
+q2:"¿Cuánto tarda la entrega?",a2:"Normalmente entre 10 y 14 días laborables desde el envío, según tu país. El seguimiento se actualiza en cada etapa.",
+q3:"Mi paquete está en un punto de recogida, ¿qué hago?",a3:"El paquete solo se guarda unos días. Ve al punto de recogida indicado por el transportista con tu documento de identidad. Si no recibiste el aviso, escríbenos y te enviamos la dirección."}};
+document.querySelectorAll('[data-t]').forEach(e=>T.fr[e.dataset.t]=e.innerHTML);
+document.querySelectorAll('[data-ph]').forEach(e=>T.fr[e.dataset.ph]=e.placeholder);
+const M={
+fr:{st:["Confirmée","Expédiée","En route","Livrée"],hello:"Bonjour",order:"Commande",
+ s:{confirmed:"Commande confirmée — en préparation",prepared:"Expédiée — prise en charge par le transporteur",transit:"En route vers vous",out:"En cours de livraison aujourd'hui",pickup:"Disponible en point relais",failed:"Tentative de livraison — action nécessaire",delivered:"Livrée",exception:"Acheminement retardé — nous nous en occupons"},
+ od:"Commandée le",fd:"Expédiée le",lt:"Dernière mise à jour",dd:"Livrée le",tn:"Numéro de suivi",
+ n:{confirmed:"Votre commande est enregistrée et en cours de préparation. Vous recevrez votre numéro de suivi par e-mail dès l'expédition.",prepared:"Votre colis a été remis au transporteur. Le suivi va s'actualiser dans les prochains jours.",transit:"Votre colis est en route. Il est normal que le suivi reste quelques jours sans nouvelle étape pendant le transport international.",out:"Votre colis arrive aujourd'hui. Pensez à vérifier votre boîte aux lettres.",pickup:"Votre colis vous attend au point de retrait. Il n'est gardé que quelques jours : allez le chercher rapidement avec une pièce d'identité.",failed:"Le livreur n'a pas pu vous remettre le colis. Contactez le transporteur indiqué sur l'avis de passage, ou écrivez-nous et nous nous en occupons.",delivered:"Votre colis a été livré. Il ne le trouvez pas ? Vérifiez auprès des voisins et de la boîte aux lettres, puis écrivez-nous.",exception:"Votre colis a pris du retard. Notre équipe suit le dossier avec le transporteur : écrivez-nous si vous avez la moindre question."},
+ lp:"Code Colis Privé : entrez-le sur www.colisprive.be pour voir l'adresse et les horaires du point de retrait.",
+ nf:"Nous ne trouvons pas de commande avec ces informations. Vérifiez le numéro (sans espace) et l'email utilisé lors de l'achat. Toujours bloquée ? Écrivez-nous à help@smouce-fr.com.",
+ up:"Statuts mis à jour le "},
+es:{st:["Confirmado","Enviado","En camino","Entregado"],hello:"Hola",order:"Pedido",
+ s:{confirmed:"Pedido confirmado — en preparación",prepared:"Enviado — en manos del transportista",transit:"En camino hacia ti",out:"En reparto hoy",pickup:"Disponible en punto de recogida",failed:"Intento de entrega — acción necesaria",delivered:"Entregado",exception:"Envío retrasado — nos estamos ocupando"},
+ od:"Pedido el",fd:"Enviado el",lt:"Última actualización",dd:"Entregado el",tn:"Número de seguimiento",
+ n:{confirmed:"Tu pedido está registrado y en preparación. Recibirás tu número de seguimiento por e-mail en cuanto salga.",prepared:"Tu paquete ya está con el transportista. El seguimiento se actualizará en los próximos días.",transit:"Tu paquete está en camino. Es normal que el seguimiento pase unos días sin nuevas etapas durante el transporte internacional.",out:"Tu paquete llega hoy. Revisa tu buzón.",pickup:"Tu paquete te espera en el punto de recogida. Solo se guarda unos días: ve a buscarlo pronto con tu documento de identidad.",failed:"El repartidor no pudo entregarte el paquete. Contacta con el transportista indicado en el aviso, o escríbenos y nos ocupamos.",delivered:"Tu paquete ha sido entregado. ¿No lo encuentras? Pregunta a tus vecinos y revisa el buzón, y luego escríbenos.",exception:"Tu paquete lleva retraso. Nuestro equipo lo está siguiendo con el transportista: escríbenos si tienes cualquier duda."},
+ lp:"Código Colis Privé: introdúcelo en www.colisprive.be para ver la dirección y el horario del punto de recogida.",
+ nf:"No encontramos ningún pedido con estos datos. Revisa el número (sin espacios) y el email que usaste al comprar. ¿Sigue sin funcionar? Escríbenos a help@smouce-fr.com.",
+ up:"Estados actualizados el "}};
+let L='fr';
+function setL(l){L=l;document.documentElement.lang=l;
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v)e.innerHTML=v});
+ document.querySelectorAll('[data-ph]').forEach(e=>{const v=T[l][e.dataset.ph];if(v)e.placeholder=v});
+ document.title=(l==='es'?'Smouce · Sigue tu pedido':'Smouce · Suivez votre commande');
+ if(last)show(last);}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+if(/es-es/.test(location.pathname)||/^es/i.test(navigator.language||''))setL('es');
+let DB=null,last=null;
+const enc=new TextEncoder();
+async function sha(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))}
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+function fmt(d){if(!d)return'';const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y}
+const R=document.getElementById('res');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(list){last=list;const m=M[L];
+ if(!list.length){R.innerHTML='<div class="err">'+m.nf+'</div>';return}
+ R.innerHTML=list.map(r=>{const lvl={confirmed:0,prepared:1,transit:2,out:2,pickup:2,failed:2,exception:2,delivered:3}[r.s]??1;
+  const w=['0%','33%','66%','calc(100% - 28px)'][lvl];
+  return '<div class="ok multi"><h3>'+m.hello+(r.n?' '+esc(r.n):'')+' 👋</h3><div>'+m.order+' #'+esc(r.o)+'</div>'+
+  '<span class="badge">'+m.s[r.s]+'</span>'+
+  '<div class="steps"><div class="bar" style="width:'+w+'"></div>'+m.st.map((t,i)=>'<div class="st'+(i<=lvl?' on':'')+'"><i></i>'+t+'</div>').join('')+'</div>'+
+  '<div class="info">'+(r.od?'<div><b>'+m.od+'</b> '+fmt(r.od)+'</div>':'')+(r.fd?'<div><b>'+m.fd+'</b> '+fmt(r.fd)+'</div>':'')+
+  (r.dd?'<div><b>'+m.dd+'</b> '+fmt(r.dd)+'</div>':(r.lt?'<div><b>'+m.lt+'</b> '+fmt(r.lt)+'</div>':''))+
+  (r.t?'<div><b>'+m.tn+'</b> '+esc(r.t)+'</div>':'')+'</div>'+
+  '<div class="note">'+m.n[r.s]+(r.lp?'<br><br><b>'+esc(r.lp)+'</b><br>'+m.lp:'')+'</div></div>'}).join('<hr style="border:0;border-top:1px solid #eee;margin:20px 0">')+
+  '<p class="hint">'+m.up+fmt(DB.u)+'</p>';}
+document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();
+ const o=document.getElementById('o').value.replace(/\D/g,''),e=document.getElementById('e').value.trim().toLowerCase();
+ if(!o||!e)return;
+ try{if(!DB)DB=await (await fetch(location.hostname.endsWith('smouce-fr.com')?'/data.json':'data.json',{cache:'no-store'})).json();
+  const sec='smouce|'+o+'|'+e,id=hex(await sha('id:'+sec)).slice(0,32),arr=DB.d[id]||[];
+  const key=await crypto.subtle.importKey('raw',await sha('key:'+sec),'AES-GCM',false,['decrypt']);
+  const out=[];for(const b of arr){const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+   out.push(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)))))}
+  show(out);}catch(x){R.innerHTML='<div class="err">'+M[L].nf+'</div>'}};
+</script>
+</body>
+</html>
